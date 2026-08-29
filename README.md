@@ -116,15 +116,15 @@ You can pull the Docker version using the following tags: ```ghcr.io/donutware/f
 <a href='https://play.google.com/store/apps/details?id=nl.jknaapen.fladder&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' width=250 align='middle'/></a>
 <a href='https://flathub.org/apps/nl.jknaapen.fladder'><img alt='Get it on Flathub' src='https://flathub.org/api/badge?locale=en' width=192 align='middle'/></a>
 
-[<img src="https://github.com/DonutWare/Fladder/blob/develop/assets/badges/add_to_altstore.png" 
+[<img src="https://github.com/fsalamic/Fladder/blob/develop/assets/badges/add_to_altstore.png" 
       alt="Add to AltStore" 
-      height="60">](https://intradeus.github.io/http-protocol-redirector?r=altstore://source?url=https://raw.githubusercontent.com/DonutWare/Fladder/refs/heads/develop/altstore.json)
-[<img src="https://github.com/DonutWare/Fladder/blob/develop/assets/badges/add_to_sidestore.png" 
+      height="60">](https://intradeus.github.io/http-protocol-redirector?r=altstore://source?url=https://raw.githubusercontent.com/fsalamic/Fladder/refs/heads/develop/altstore.json)
+[<img src="https://github.com/fsalamic/Fladder/blob/develop/assets/badges/add_to_sidestore.png" 
       alt="Add to SideStore" 
-      height="60">](https://intradeus.github.io/http-protocol-redirector?r=sidestore://source?url=https://raw.githubusercontent.com/DonutWare/Fladder/refs/heads/develop/altstore.json)
-[<img src="https://github.com/DonutWare/Fladder/blob/develop/assets/badges/add_to_feather.png" 
+      height="60">](https://intradeus.github.io/http-protocol-redirector?r=sidestore://source?url=https://raw.githubusercontent.com/fsalamic/Fladder/refs/heads/develop/altstore.json)
+[<img src="https://github.com/fsalamic/Fladder/blob/develop/assets/badges/add_to_feather.png" 
       alt="Add to Feather" 
-      height="60">](https://intradeus.github.io/http-protocol-redirector?r=feather://source/https://raw.githubusercontent.com/DonutWare/Fladder/refs/heads/develop/altstore.json)
+      height="60">](https://intradeus.github.io/http-protocol-redirector?r=feather://source/https://raw.githubusercontent.com/fsalamic/Fladder/refs/heads/develop/altstore.json)
 
 
 > [!WARNING]
