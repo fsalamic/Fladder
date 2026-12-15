@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
@@ -198,6 +198,12 @@ class ItemBaseModel with ItemBaseModelMappable {
   Future<void> navigateTo(BuildContext context, {WidgetRef? ref, Object? tag}) async {
     switch (this) {
       case FolderModel _:
+        LibrarySearchRoute(parentId: [id])
+            .withFilter(
+              CollectionType.folders.defaultFilters,
+            )
+            .push(context);
+        break;
       case BoxSetModel _:
       case PlaylistModel _:
         LibrarySearchRoute(parentId: [id, "folder"])

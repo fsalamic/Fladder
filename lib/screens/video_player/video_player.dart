@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fladder/models/media_playback_model.dart';
 import 'package:fladder/models/playback/playback_model.dart';
 import 'package:fladder/models/playback/tv_playback_model.dart';
-import 'package:fladder/providers/pip_provider.dart';
 import 'package:fladder/providers/settings/video_player_settings_provider.dart';
 import 'package:fladder/providers/video_player_provider.dart';
 import 'package:fladder/screens/video_player/components/video_player_guide_wrapper.dart';
@@ -31,27 +30,16 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
   double lastScale = 0.0;
 
   bool errorPlaying = false;
-  bool playing = false;
 
   late PlaybackModel? currentPlaybackModel = ref.read(playBackModel);
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    //Don't pause on desktop focus loss
+    //Don't manage the wakelock on desktop focus loss
     if (!(AdaptiveLayout.of(context).isDesktop || kIsWeb)) {
-      // Don't pause when entering PiP — playback must continue.
-      final inPip = ref.read(pipStateProvider).asData?.value ?? false;
-      switch (state) {
-        case AppLifecycleState.resumed:
-          if (playing) ref.read(videoPlayerProvider).play();
-          break;
-        case AppLifecycleState.hidden:
-        case AppLifecycleState.paused:
-        case AppLifecycleState.detached:
-          if (playing && !inPip) ref.read(videoPlayerProvider).pause();
-          break;
-        default:
-          break;
+      if (state == AppLifecycleState.resumed) {
+        // Android drops the keep-screen-on flag on resume; re-apply it.
+        ref.read(videoPlayerProvider).reassertWakelock();
       }
     }
   }
@@ -107,13 +95,19 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
       },
     );
 
-    final player = Padding(
-      padding: fillScreen ? EdgeInsets.zero : EdgeInsets.only(left: padding.left, right: padding.right),
-      child: playerController.videoWidget(
-        const Key("VideoPlayer"),
-        fillScreen ? (MediaQuery.of(context).orientation == Orientation.portrait ? videoFit : BoxFit.cover) : videoFit,
-      ),
-    );
+    final playerState = ref.watch(mediaPlaybackProvider.select((v) => v.state));
+
+    final player = playerState == VideoPlayerState.disposed
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: fillScreen ? EdgeInsets.zero : EdgeInsets.only(left: padding.left, right: padding.right),
+            child: playerController.videoWidget(
+              const Key("VideoPlayer"),
+              fillScreen
+                  ? (MediaQuery.of(context).orientation == Orientation.portrait ? videoFit : BoxFit.cover)
+                  : videoFit,
+            ),
+          );
 
     return BackIntentDpad(
       child: Material(
@@ -150,7 +144,7 @@ class _VideoPlayerState extends ConsumerState<VideoPlayer> with WidgetsBindingOb
                     ),
                   _ => VideoPlayerNextWrapper(
                       video: player,
-                      controls: const DesktopControls(),
+                      controlsBuilder: (nextUpVisible) => DesktopControls(nextUpVisible: nextUpVisible),
                       overlays: [
                         if (errorPlaying) const _VideoErrorWidget(),
                       ],
